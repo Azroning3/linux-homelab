@@ -1,0 +1,5 @@
+apiVersion: v2
+name: lab-web
+description: Non-root Nginx with a versioned ConfigMap
+type: application
+version: 0.1.0

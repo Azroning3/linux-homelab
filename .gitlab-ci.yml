@@ -1,0 +1,25 @@
+stages: [test, build, scan, stage]
+default:
+  tags: [linux-docker]
+unit:
+  stage: test
+  script:
+    - cd labs/delivery && go test -v ./...
+package:
+  stage: build
+  script:
+    - bash labs/delivery/build.sh "$CI_COMMIT_SHORT_SHA"
+  artifacts:
+    paths: [lab-out/health.tar, lab-out/health.sha256]
+    expire_in: 1 day
+image-scan:
+  stage: scan
+  dependencies: [package]
+  script:
+    - cd lab-out && sha256sum -c health.sha256 && cd ..
+    - trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --input lab-out/health.tar
+deploy-staging:
+  stage: stage
+  dependencies: [package]
+  script:
+    - bash labs/delivery/stage.sh "$CI_COMMIT_SHORT_SHA"

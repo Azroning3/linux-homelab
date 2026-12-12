@@ -4,6 +4,10 @@ A small Ubuntu Server lab for running self-hosted services and practising Linux 
 
 **Stack** · Ubuntu Server · Docker Compose · SSH · SFTP · Tailscale · CouchDB · Obsidian LiveSync
 
+## DevOps labs
+
+The [four reproducible labs](labs/) cover Ubuntu access checks, GitLab container delivery, Nginx on Kubernetes with Helm, and a VictoriaMetrics and Grafana recovery drill. Each includes an architecture diagram and a runbook.
+
 ## Architecture
 
 ```mermaid

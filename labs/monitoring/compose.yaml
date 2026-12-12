@@ -1,0 +1,28 @@
+services:
+  exporter:
+    image: prom/node-exporter:v1.13.1
+    command: ["--path.rootfs=/host"]
+    volumes: ["/:/host:ro,rslave"]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+  metrics:
+    image: victoriametrics/victoria-metrics:v1.158.0
+    command: ["-promscrape.config=/etc/vm/scrape.yml", "-retentionPeriod=1d", "-storageDataPath=/data"]
+    volumes:
+      - ./scrape.yml:/etc/vm/scrape.yml:ro
+      - metrics-data:/data
+    ports: ["127.0.0.1::8428"]
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${LAB_GRAFANA_PASSWORD:?Set LAB_GRAFANA_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/opt/lab-dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1::3000"]
+volumes:
+  metrics-data: {}
+  grafana-data: {}

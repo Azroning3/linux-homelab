@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: VictoriaMetrics
+    uid: vm-lab
+    type: prometheus
+    access: proxy
+    url: http://metrics:8428
+    isDefault: true
+    editable: false
