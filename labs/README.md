@@ -1,5 +1,7 @@
 # DevOps labs
 
+[Verification results and screenshots](evidence/) · [Portfolio page](https://azroning3.github.io/linux-homelab/)
+
 | Lab | Reproduce | What the check measures |
 | --- | --- | --- |
 | [Ubuntu access](linux) | Bash on Ubuntu | Live SSH and Tailscale services, tailnet connectivity and Compose availability |

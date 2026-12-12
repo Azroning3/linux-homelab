@@ -1,5 +1,7 @@
 # Linux host monitoring and recovery
 
+[Verified output](../evidence/monitoring.txt) · [Result screenshot](../../docs/images/monitoring.png)
+
 Node Exporter exposes Linux host metrics. VictoriaMetrics scrapes them every five seconds. Grafana provisions a dashboard with exporter availability, available memory and busy CPU. The drill stops only its own exporter, observes the failed scrape through Grafana's datasource, and checks recovery.
 
 ```mermaid

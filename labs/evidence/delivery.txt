@@ -1,0 +1,13 @@
+2026-12-12T00:39:12.3446722Z unit           >     --- PASS: TestRoutes/GET/healthz (0.00s)
+2026-12-12T00:39:12.3447582Z unit           >     --- PASS: TestRoutes/HEAD/healthz (0.00s)
+2026-12-12T00:39:12.3448318Z unit           >     --- PASS: TestRoutes/GET/missing (0.00s)
+2026-12-12T00:39:12.3449104Z unit           >     --- PASS: TestRoutes/POST/healthz (0.00s)
+2026-12-12T00:39:24.9472953Z image-scan     > health.tar: OK
+2026-12-12T00:39:30.7232806Z image-scan     > │ health-service │ gobinary │        0        │
+2026-12-12T00:39:30.8668832Z deploy-staging > health.tar: OK
+2026-12-12T00:39:40.9098197Z deploy-staging > PASS  Staging HTTP 200, GET /healthz -> {"status":"ok"}
+2026-12-12T00:39:40.9148245Z deploy-staging > PASS  Unknown route returns HTTP 404
+2026-12-12T00:39:41.0427397Z  PASS  unit
+2026-12-12T00:39:41.0432330Z  PASS  package
+2026-12-12T00:39:41.0432693Z  PASS  image-scan
+2026-12-12T00:39:41.0433031Z  PASS  deploy-staging

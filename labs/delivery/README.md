@@ -1,5 +1,7 @@
 # Tested container delivery
 
+[Verified output](../evidence/delivery.txt) · [Result screenshot](../../docs/images/delivery.png)
+
 A four-stage GitLab pipeline tests a Go HTTP service, builds a non-root image, scans the saved image with Trivy, and deploys that exact artifact into an ephemeral staging container. Both the scanner and staging check verify the checksum. Staging uses a random loopback port and removes the container after checking the healthy and missing routes.
 
 ```mermaid

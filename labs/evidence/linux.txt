@@ -1,0 +1,6 @@
+PASS  Linux kernel
+PASS  OpenSSH service active
+PASS  Tailscale service active
+PASS  Tailnet client connected
+PASS  Docker Compose CLI available
+SKIP  UFW state and OpenSSH config validation require administrator access

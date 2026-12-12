@@ -1,5 +1,7 @@
 # Nginx delivery with Helm
 
+[Verified output](../evidence/kubernetes.txt) · [Result screenshot](../../docs/images/kubernetes.png)
+
 The chart serves a page from a ConfigMap through a ClusterIP service. Its two non-root Nginx replicas use readiness probes, a read-only root filesystem and a writable temporary volume. Changing the page changes a pod annotation, which triggers a rolling update.
 
 ```mermaid

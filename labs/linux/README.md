@@ -1,5 +1,7 @@
 # Ubuntu access checks
 
+[Verified output](../evidence/linux.txt) · [Result screenshot](../../docs/images/linux.png)
+
 A small, read-only health check for an Ubuntu Server administered over Tailscale. It returns a nonzero status if a required service fails and prints only named checks. The earlier [incident reports](../../README.md) explain how SSH over the LAN and the tailnet behaved under load.
 
 ```mermaid

@@ -1,0 +1,8 @@
+2026-12-12T00:39:32.5156504Z deployment "web" successfully rolled out
+2026-12-12T00:39:32.6874243Z PASS  Two ready replicas, service returned "The lab is ready."
+2026-12-12T00:39:36.9760792Z deployment "web" successfully rolled out
+2026-12-12T00:39:37.1777298Z PASS  Two ready replicas, service returned "Second release."
+2026-12-12T00:39:39.2665656Z Rollback was a success! Happy Helming!
+2026-12-12T00:39:39.3124029Z deployment "web" successfully rolled out
+2026-12-12T00:39:39.5226701Z PASS  Two ready replicas, service returned "The lab is ready."
+2026-12-12T00:39:39.5227255Z PASS  Helm upgrade and rollback verified over HTTP
